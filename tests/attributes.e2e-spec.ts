@@ -173,6 +173,72 @@ describe('keneoClient.attributes E2E', () => {
     ]);
   });
 
+  it('should list the options of a table column', async () => {
+    nock(baseUrl)
+      .get('/api/rest/v1/attributes/nutrition/table-columns/ingredient/options')
+      .query({ page: 1, limit: 10, with_count: true })
+      .reply(200, attributeMock.listTableColumnOptions);
+
+    const result = await akeneoClient.attributes.listTableColumnOptions('nutrition', 'ingredient', {
+      page: 1,
+      limit: 10,
+      with_count: true,
+    });
+
+    expect(result).toEqual(attributeMock.listTableColumnOptions);
+  });
+
+  it('should get an option of a table column', async () => {
+    nock(baseUrl)
+      .get('/api/rest/v1/attributes/nutrition/table-columns/ingredient/options/salt')
+      .reply(200, attributeMock.getTableColumnOption);
+
+    const result = await akeneoClient.attributes.getTableColumnOption('nutrition', 'ingredient', 'salt');
+
+    expect(result).toEqual(attributeMock.getTableColumnOption);
+  });
+
+  it('should update or create an option of a table column', async () => {
+    nock(baseUrl)
+      .patch(
+        '/api/rest/v1/attributes/nutrition/table-columns/ingredient/options/salt',
+        (body) => body.code === 'salt' && body.labels.en_US === 'Salt',
+      )
+      .reply(201);
+
+    await expect(
+      akeneoClient.attributes.updateOrCreateTableColumnOption('nutrition', 'ingredient', 'salt', {
+        code: 'salt',
+        labels: { en_US: 'Salt' },
+      }),
+    ).resolves.toBeUndefined();
+  });
+
+  it('should update or create several options of a table column', async () => {
+    nock(baseUrl)
+      .patch('/api/rest/v1/attributes/nutrition/table-columns/ingredient/options')
+      .matchHeader('Content-Type', 'application/vnd.akeneo.collection+json')
+      .reply(200, attributeMock.updateOrCreateSeveralTableColumnOptions);
+
+    const result = await akeneoClient.attributes.updateOrCreateSeveralTableColumnOptions('nutrition', 'ingredient', [
+      { code: 'salt', labels: { en_US: 'Salt' } },
+      { code: 'pepper', labels: { en_US: 'Pepper' } },
+    ]);
+
+    expect(result).toEqual([
+      { line: 1, code: 'salt', status_code: 204 },
+      { line: 2, code: 'pepper', status_code: 201 },
+    ]);
+  });
+
+  it('should handle errors when fetching a table column option', async () => {
+    nock(baseUrl)
+      .get('/api/rest/v1/attributes/nutrition/table-columns/ingredient/options/unknown')
+      .reply(404, { code: 404, message: 'Not found' });
+
+    await expect(akeneoClient.attributes.getTableColumnOption('nutrition', 'ingredient', 'unknown')).rejects.toThrow();
+  });
+
   it('should handle API errors gracefully', async () => {
     nock(baseUrl).patch('/api/rest/v1/attributes').reply(400, { code: 400, message: 'Bad request' });
 

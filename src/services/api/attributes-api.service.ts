@@ -1,5 +1,5 @@
 import { AkeneoApiClient } from '../';
-import { Attribute, AttributeOption, PaginatedResponse } from '../../types';
+import { Attribute, AttributeOption, PaginatedResponse, TableColumnOption } from '../../types';
 import { BaseApi } from './base-api.service';
 
 export type AttributesGetParams = {
@@ -20,6 +20,22 @@ export type AttributeOptionsSearchParams = {
   page?: number;
   limit?: number;
   with_count?: boolean;
+};
+
+export type TableColumnOptionsSearchParams = {
+  page?: number;
+  limit?: number;
+  with_count?: boolean;
+};
+
+export type UpdateOrCreateTableColumnOptionRequest = Partial<Omit<TableColumnOption, 'code'>> &
+  Required<Pick<TableColumnOption, 'code'>>;
+
+export type SeveralTableColumnOptionsUpdateOrCreationResponseLine = {
+  line: number;
+  code: string;
+  status_code: number;
+  message?: string;
 };
 
 export type CreateAttributeRequest = Partial<Omit<Attribute, 'code' | 'type' | 'group'>> &
@@ -111,6 +127,61 @@ export class AttributesApi extends BaseApi<
           'Content-Type': 'application/vnd.akeneo.collection+json',
         },
       })
+      .then((response) => {
+        return (typeof response.data === 'string' ? response.data : JSON.stringify(response.data))
+          .trim()
+          .split('\n')
+          .map((line: string) => JSON.parse(line));
+      });
+  }
+
+  async listTableColumnOptions(
+    attributeCode: string,
+    columnCode: string,
+    params?: TableColumnOptionsSearchParams,
+  ): Promise<PaginatedResponse<TableColumnOption>> {
+    return this.client.httpClient
+      .get(`${this.endpoint}/${attributeCode}/table-columns/${columnCode}/options`, { params })
+      .then((response) => response.data);
+  }
+
+  async getTableColumnOption(
+    attributeCode: string,
+    columnCode: string,
+    optionCode: string,
+  ): Promise<TableColumnOption> {
+    return this.client.httpClient
+      .get(`${this.endpoint}/${attributeCode}/table-columns/${columnCode}/options/${optionCode}`)
+      .then((response) => response.data);
+  }
+
+  async updateOrCreateTableColumnOption(
+    attributeCode: string,
+    columnCode: string,
+    optionCode: string,
+    data: Partial<TableColumnOption>,
+  ): Promise<void> {
+    await this.client.httpClient.patch(
+      `${this.endpoint}/${attributeCode}/table-columns/${columnCode}/options/${optionCode}`,
+      data,
+    );
+  }
+
+  async updateOrCreateSeveralTableColumnOptions(
+    attributeCode: string,
+    columnCode: string,
+    data: UpdateOrCreateTableColumnOptionRequest[],
+  ): Promise<SeveralTableColumnOptionsUpdateOrCreationResponseLine[]> {
+    return this.client.httpClient
+      .patch(
+        `${this.endpoint}/${attributeCode}/table-columns/${columnCode}/options`,
+        data.map((item) => JSON.stringify(item)).join('\n'),
+        {
+          headers: {
+            'Content-Type': 'application/vnd.akeneo.collection+json',
+          },
+        },
+      )
       .then((response) => {
         return (typeof response.data === 'string' ? response.data : JSON.stringify(response.data))
           .trim()

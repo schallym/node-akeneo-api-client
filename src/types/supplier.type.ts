@@ -15,3 +15,17 @@ export type SupplierUser = {
   created_at: string | null;
   last_logged_in: string | null;
 };
+
+export type SdmJobStep = {
+  name: string;
+  type: string;
+  number: number;
+};
+
+export type SdmJob = {
+  id: string;
+  supplier: string;
+  workflow: number;
+  status: string;
+  step: SdmJobStep | null;
+};

@@ -2,7 +2,7 @@
   "$comment": "Normalized baseline of the Akeneo OpenAPI spec used to detect documentation changes. Generated — do not edit by hand. Refresh with: node .claude/skills/akeneo-api-gap-analysis/scripts/spec-diff.mjs --update-snapshot",
   "format": 1,
   "source": "https://storage.googleapis.com/akecld-prd-pim-saas-shared-openapi-spec/openapi.json",
-  "capturedAt": "2026-11-23T06:05:04.555Z",
+  "capturedAt": "2026-12-07T17:49:18.976Z",
   "spec": {
     "openapi": "3.1.0",
     "title": "Akeneo API REFERENCE",
@@ -7379,6 +7379,432 @@
       ],
       "tags": [
         "Attribute option"
+      ],
+      "x-visibility": "public"
+    },
+    "GET /api/rest/v1/attributes/{attribute_code}/table-columns/{column_code}/options": {
+      "operationId": "get_table_column_options",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "attribute_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "column_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "schema": {
+            "default": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "with_count",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "properties": {
+                      "_links": {
+                        "properties": {
+                          "first": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "next": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "previous": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "self": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "_embedded": {
+                        "properties": {
+                          "items": {
+                            "items": {
+                              "allOf": [
+                                {
+                                  "properties": {
+                                    "_links": {
+                                      "properties": {
+                                        "self": {
+                                          "properties": {
+                                            "href": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "type": "object"
+                                        }
+                                      },
+                                      "type": "object"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                {
+                                  "properties": {
+                                    "attribute": {
+                                      "type": "string"
+                                    },
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "column": {
+                                      "type": "string"
+                                    },
+                                    "labels": {
+                                      "default": {},
+                                      "patternProperties": {
+                                        "^[a-zA-Z]{2,}_[a-zA-Z0-9_]{2,}$": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    }
+                                  },
+                                  "type": "object"
+                                }
+                              ]
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "current_page": {
+                        "type": "integer"
+                      },
+                      "items_count": {
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Table column option"
+      ],
+      "x-visibility": "public"
+    },
+    "PATCH /api/rest/v1/attributes/{attribute_code}/table-columns/{column_code}/options": {
+      "operationId": "patch_table_column_options",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "attribute_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "column_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/vnd.akeneo.collection+json": {
+            "schema": {
+              "type": "string"
+            },
+            "x-body-by-line-schema": {
+              "properties": {
+                "attribute": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "column": {
+                  "type": "string"
+                },
+                "labels": {
+                  "default": {},
+                  "patternProperties": {
+                    "^[a-zA-Z]{2,}_[a-zA-Z0-9_]{2,}$": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/vnd.akeneo.collection+json": {
+              "schema": {
+                "type": "string"
+              },
+              "x-body-by-line-schema": {
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "status_code": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "x-no-entity": true
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Table column option"
+      ],
+      "x-visibility": "public"
+    },
+    "GET /api/rest/v1/attributes/{attribute_code}/table-columns/{column_code}/options/{code}": {
+      "operationId": "get_table_column_option_by_code",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "attribute_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "column_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "attribute": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "column": {
+                    "type": "string"
+                  },
+                  "labels": {
+                    "default": {},
+                    "patternProperties": {
+                      "^[a-zA-Z]{2,}_[a-zA-Z0-9_]{2,}$": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Table column option"
+      ],
+      "x-visibility": "public"
+    },
+    "PATCH /api/rest/v1/attributes/{attribute_code}/table-columns/{column_code}/options/{code}": {
+      "operationId": "patch_table_column_option_by_code",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "attribute_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "column_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "attribute": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "column": {
+                  "type": "string"
+                },
+                "labels": {
+                  "default": {},
+                  "patternProperties": {
+                    "^[a-zA-Z]{2,}_[a-zA-Z0-9_]{2,}$": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "201": {
+          "headers": {
+            "Location": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "204": {
+          "headers": {
+            "Location": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Table column option"
       ],
       "x-visibility": "public"
     },
@@ -33221,6 +33647,185 @@
       ],
       "x-visibility": "public"
     },
+    "POST /api/rest/v1/sdm-workflows/{workflow_id}/jobs": {
+      "operationId": "post_sdm_job",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "workflow_id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "properties": {
+                "fallback_supplier": {
+                  "type": "string"
+                },
+                "file": {
+                  "format": "binary",
+                  "type": "string"
+                },
+                "name": {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                "supplier": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file",
+                "supplier"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "201": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "supplier": {
+                    "type": "string"
+                  },
+                  "workflow": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "supplier",
+                  "workflow"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "headers": {
+            "Location": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Supplier"
+      ],
+      "x-visibility": "public"
+    },
+    "GET /api/rest/v1/sdm-workflows/{workflow_id}/jobs/{job_id}": {
+      "operationId": "get_sdm_job",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "job_id",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "workflow_id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "supplier",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "step": {
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "number": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "number",
+                      "type"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
+                  },
+                  "supplier": {
+                    "type": "string"
+                  },
+                  "workflow": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status",
+                  "step",
+                  "supplier",
+                  "workflow"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Supplier"
+      ],
+      "x-visibility": "public"
+    },
     "GET /api/rest/v1/suppliers": {
       "operationId": "get_suppliers",
       "parameters": [
@@ -47169,6 +47774,29 @@
       },
       "type": "object"
     },
+    "table_column_option": {
+      "properties": {
+        "attribute": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "column": {
+          "type": "string"
+        },
+        "labels": {
+          "default": {},
+          "patternProperties": {
+            "^[a-zA-Z]{2,}_[a-zA-Z0-9_]{2,}$": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "token": {
       "properties": {
         "access_token": {
@@ -47797,6 +48425,14 @@
     "code": {
       "in": "path",
       "name": "code",
+      "required": true,
+      "schema": {
+        "type": "string"
+      }
+    },
+    "column_code": {
+      "in": "path",
+      "name": "column_code",
       "required": true,
       "schema": {
         "type": "string"
