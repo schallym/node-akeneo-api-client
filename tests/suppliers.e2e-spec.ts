@@ -129,4 +129,42 @@ describe('SuppliersApi E2E', () => {
       await expect(akeneoClient.suppliers.users.delete('ERP-4471', 'bad')).rejects.toThrow();
     });
   });
+  describe('SDM jobs', () => {
+    const jobId = supplierMock.sdmJob.get.id;
+
+    it('should create an SDM job for a supplier', async () => {
+      nock(baseUrl)
+        .post('/api/rest/v1/sdm-workflows/42/jobs', (body) => {
+          const raw = typeof body === 'string' ? body : JSON.stringify(body);
+          return raw.includes('name="file"') && raw.includes('name="supplier"') && raw.includes('ERP-4471');
+        })
+        .reply(201, supplierMock.sdmJob.create, { Location: `/api/rest/v1/sdm-workflows/42/jobs/${jobId}` });
+
+      const result = await akeneoClient.suppliers.sdmJobs.create(42, {
+        file: 'file-content',
+        supplier: 'ERP-4471',
+        name: 'Spring catalog',
+      });
+      expect(result).toEqual(supplierMock.sdmJob.create);
+    });
+
+    it('should fetch the status of an SDM job', async () => {
+      nock(baseUrl)
+        .get(`/api/rest/v1/sdm-workflows/42/jobs/${jobId}`)
+        .query({ supplier: 'ERP-4471' })
+        .reply(200, supplierMock.sdmJob.get);
+
+      const result = await akeneoClient.suppliers.sdmJobs.get(42, jobId, { supplier: 'ERP-4471' });
+      expect(result).toEqual(supplierMock.sdmJob.get);
+    });
+
+    it('should handle errors when fetching an SDM job', async () => {
+      nock(baseUrl)
+        .get('/api/rest/v1/sdm-workflows/42/jobs/bad')
+        .query({ supplier: 'ERP-4471' })
+        .reply(404, { message: 'Not found' });
+
+      await expect(akeneoClient.suppliers.sdmJobs.get(42, 'bad', { supplier: 'ERP-4471' })).rejects.toThrow();
+    });
+  });
 });

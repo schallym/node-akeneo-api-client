@@ -1,4 +1,4 @@
-import { Attribute, AttributeOption, AttributeTypes } from '../../src';
+import { Attribute, AttributeOption, AttributeTypes, TableColumnOption } from '../../src';
 
 const attributeOptionMock: AttributeOption = {
   code: 'color_red',
@@ -8,6 +8,16 @@ const attributeOptionMock: AttributeOption = {
     fr_FR: 'Rouge',
   },
   sort_order: 1,
+};
+
+const tableColumnOptionMock: TableColumnOption = {
+  code: 'salt',
+  attribute: 'nutrition',
+  column: 'ingredient',
+  labels: {
+    en_US: 'Salt',
+    fr_FR: 'Sel',
+  },
 };
 
 const attributeWithMetadataMock: Attribute = {
@@ -67,4 +77,26 @@ export default {
       items: [attributeOptionMock],
     },
   },
+  getTableColumnOption: tableColumnOptionMock,
+  listTableColumnOptions: {
+    _links: {
+      self: {
+        href: 'https://akeneo.test/api/rest/v1/attributes/nutrition/table-columns/ingredient/options?page=1&limit=10',
+      },
+      first: {
+        href: 'https://akeneo.test/api/rest/v1/attributes/nutrition/table-columns/ingredient/options?page=1&limit=10',
+      },
+    },
+    current_page: 1,
+    items_count: 1,
+    _embedded: {
+      items: [tableColumnOptionMock],
+    },
+  },
+  updateOrCreateSeveralTableColumnOptions: [
+    { line: 1, code: 'salt', status_code: 204 },
+    { line: 2, code: 'pepper', status_code: 201 },
+  ]
+    .map((item) => JSON.stringify(item))
+    .join('\n'),
 };

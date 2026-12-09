@@ -1,7 +1,7 @@
 import { CreateSupplierRequest, SuppliersApi } from './suppliers-api.service';
 import { AkeneoApiClient } from '../akeneo-api-client';
 import { PaginatedResponse, Supplier } from '../../types';
-import { SupplierUsersApi } from './suppliers';
+import { SdmJobsApi, SupplierUsersApi } from './suppliers';
 
 describe('SuppliersApi', () => {
   const mockHttpClient = {
@@ -31,6 +31,10 @@ describe('SuppliersApi', () => {
 
   it('should expose the supplier users sub-resource', () => {
     expect(api.users).toBeInstanceOf(SupplierUsersApi);
+  });
+
+  it('should expose the SDM jobs sub-resource', () => {
+    expect(api.sdmJobs).toBeInstanceOf(SdmJobsApi);
   });
 
   describe('get', () => {

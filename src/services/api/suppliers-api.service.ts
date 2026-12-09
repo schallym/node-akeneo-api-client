@@ -1,6 +1,6 @@
 import { AkeneoApiClient } from '../akeneo-api-client';
 import { PaginatedResponse, Supplier } from '../../types';
-import { SupplierUsersApi } from './suppliers';
+import { SdmJobsApi, SupplierUsersApi } from './suppliers';
 
 export type SuppliersSearchParams = {
   page?: number;
@@ -22,10 +22,12 @@ export type CreateSupplierResponse = {
 export class SuppliersApi {
   private readonly endpoint: string;
   readonly users: SupplierUsersApi;
+  readonly sdmJobs: SdmJobsApi;
 
   constructor(private readonly client: AkeneoApiClient) {
     this.endpoint = '/api/rest/v1/suppliers';
     this.users = new SupplierUsersApi(client);
+    this.sdmJobs = new SdmJobsApi(client);
   }
 
   async get(code: string): Promise<Supplier> {

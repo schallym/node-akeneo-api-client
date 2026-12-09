@@ -79,3 +79,10 @@ export type AttributeOption = {
   sort_order: number;
   labels: { [localeCode: string]: string };
 };
+
+export type TableColumnOption = {
+  code: string;
+  attribute: string;
+  column: string;
+  labels: { [localeCode: string]: string };
+};

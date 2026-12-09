@@ -222,6 +222,100 @@ describe('AttributesApi', () => {
     });
   });
 
+  describe('listTableColumnOptions', () => {
+    it('should send GET request with params and return the paginated options', async () => {
+      const mockResponse = {
+        _embedded: { items: [{ code: 'salt', attribute: 'nutrition', column: 'ingredient', labels: {} }] },
+        current_page: 1,
+        _links: {},
+      };
+      mockHttpClient.get.mockResolvedValue({ data: mockResponse });
+
+      const result = await api.listTableColumnOptions('nutrition', 'ingredient', {
+        page: 1,
+        limit: 10,
+        with_count: true,
+      });
+
+      expect(mockHttpClient.get).toHaveBeenCalledWith(
+        '/api/rest/v1/attributes/nutrition/table-columns/ingredient/options',
+        {
+          params: { page: 1, limit: 10, with_count: true },
+        },
+      );
+      expect(result).toEqual(mockResponse);
+    });
+  });
+
+  describe('getTableColumnOption', () => {
+    it('should send GET request and return the option', async () => {
+      const mockOption = { code: 'salt', attribute: 'nutrition', column: 'ingredient', labels: { en_US: 'Salt' } };
+      mockHttpClient.get.mockResolvedValue({ data: mockOption });
+
+      const result = await api.getTableColumnOption('nutrition', 'ingredient', 'salt');
+
+      expect(mockHttpClient.get).toHaveBeenCalledWith(
+        '/api/rest/v1/attributes/nutrition/table-columns/ingredient/options/salt',
+      );
+      expect(result).toEqual(mockOption);
+    });
+  });
+
+  describe('updateOrCreateTableColumnOption', () => {
+    it('should send PATCH request with the option data', async () => {
+      const data = { code: 'salt', labels: { en_US: 'Salt' } };
+      mockHttpClient.patch.mockResolvedValue({});
+
+      await expect(
+        api.updateOrCreateTableColumnOption('nutrition', 'ingredient', 'salt', data),
+      ).resolves.toBeUndefined();
+
+      expect(mockHttpClient.patch).toHaveBeenCalledWith(
+        '/api/rest/v1/attributes/nutrition/table-columns/ingredient/options/salt',
+        data,
+      );
+    });
+  });
+
+  describe('updateOrCreateSeveralTableColumnOptions', () => {
+    it('should send PATCH request with newline-delimited JSON and parse the string response', async () => {
+      const options = [
+        { code: 'salt', labels: { en_US: 'Salt' } },
+        { code: 'pepper', labels: { en_US: 'Pepper' } },
+      ];
+      const mockResponseData = [
+        JSON.stringify({ line: 1, code: 'salt', status_code: 204 }),
+        JSON.stringify({ line: 2, code: 'pepper', status_code: 201 }),
+      ].join('\n');
+      mockHttpClient.patch.mockResolvedValue({ data: mockResponseData });
+
+      const result = await api.updateOrCreateSeveralTableColumnOptions('nutrition', 'ingredient', options);
+
+      expect(mockHttpClient.patch).toHaveBeenCalledWith(
+        '/api/rest/v1/attributes/nutrition/table-columns/ingredient/options',
+        JSON.stringify(options[0]) + '\n' + JSON.stringify(options[1]),
+        {
+          headers: {
+            'Content-Type': 'application/vnd.akeneo.collection+json',
+          },
+        },
+      );
+      expect(result).toEqual([
+        { line: 1, code: 'salt', status_code: 204 },
+        { line: 2, code: 'pepper', status_code: 201 },
+      ]);
+    });
+
+    it('should parse a non string response', async () => {
+      const mockResponseData = { line: 1, code: 'salt', status_code: 204 };
+      mockHttpClient.patch.mockResolvedValue({ data: mockResponseData });
+
+      const result = await api.updateOrCreateSeveralTableColumnOptions('nutrition', 'ingredient', [{ code: 'salt' }]);
+
+      expect(result).toEqual([mockResponseData]);
+    });
+  });
+
   describe('delete', () => {
     it('should throw an error when trying to delete an attribute', async () => {
       await expect(api.delete()).rejects.toThrow(

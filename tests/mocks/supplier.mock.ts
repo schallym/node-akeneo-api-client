@@ -1,4 +1,4 @@
-import { Supplier, SupplierUser } from '../../src';
+import { SdmJob, Supplier, SupplierUser } from '../../src';
 
 const supplierMock: Supplier = {
   code: 'ERP-4471',
@@ -16,6 +16,14 @@ const supplierUserMock: SupplierUser = {
   last_name: 'Doe',
   created_at: '2026-10-01T10:00:00+00:00',
   last_logged_in: null,
+};
+
+const sdmJobMock: SdmJob = {
+  id: '0c2f7a8e-1b3d-4e5f-9a6b-7c8d9e0f1a2b',
+  supplier: 'ERP-4471',
+  workflow: 42,
+  status: 'in_progress',
+  step: { name: 'Enrichment', type: 'enrichment', number: 2 },
 };
 
 export default {
@@ -49,5 +57,9 @@ export default {
         errors: [{ property: 'email', message: 'This value is not a valid email address.' }],
       },
     ],
+  },
+  sdmJob: {
+    get: sdmJobMock,
+    create: { id: sdmJobMock.id, supplier: sdmJobMock.supplier, workflow: sdmJobMock.workflow },
   },
 };
