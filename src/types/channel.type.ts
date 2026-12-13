@@ -1,7 +1,7 @@
 /**
  * Decimal-precision settings of a conversion unit (`conversion_unit_precision` schema).
  * - `trim`: trailing zeros are trimmed, `decimal_places` is `null` or omitted.
- * - `round`: values are rounded to `decimal_places` (integer between 1 and 4).
+ * - `round`: values are rounded to `decimal_places` (integer between 1 and 8).
  */
 export type ConversionUnitPrecision =
   | null

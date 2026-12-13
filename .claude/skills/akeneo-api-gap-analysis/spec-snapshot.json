@@ -2,7 +2,7 @@
   "$comment": "Normalized baseline of the Akeneo OpenAPI spec used to detect documentation changes. Generated — do not edit by hand. Refresh with: node .claude/skills/akeneo-api-gap-analysis/scripts/spec-diff.mjs --update-snapshot",
   "format": 1,
   "source": "https://storage.googleapis.com/akecld-prd-pim-saas-shared-openapi-spec/openapi.json",
-  "capturedAt": "2026-12-07T17:49:18.976Z",
+  "capturedAt": "2026-12-11T22:37:34.887Z",
   "spec": {
     "openapi": "3.1.0",
     "title": "Akeneo API REFERENCE",
@@ -7556,7 +7556,7 @@
         }
       ],
       "tags": [
-        "Table column option"
+        "Attribute"
       ],
       "x-visibility": "public"
     },
@@ -7647,7 +7647,7 @@
         }
       ],
       "tags": [
-        "Table column option"
+        "Attribute"
       ],
       "x-visibility": "public"
     },
@@ -7716,7 +7716,7 @@
         }
       ],
       "tags": [
-        "Table column option"
+        "Attribute"
       ],
       "x-visibility": "public"
     },
@@ -7804,7 +7804,7 @@
         }
       ],
       "tags": [
-        "Table column option"
+        "Attribute"
       ],
       "x-visibility": "public"
     },
@@ -13234,7 +13234,7 @@
                                                 "additionalProperties": false,
                                                 "properties": {
                                                   "decimal_places": {
-                                                    "maximum": 4,
+                                                    "maximum": 8,
                                                     "minimum": 1,
                                                     "type": "integer"
                                                   },
@@ -13285,7 +13285,7 @@
                                                   "additionalProperties": false,
                                                   "properties": {
                                                     "decimal_places": {
-                                                      "maximum": 4,
+                                                      "maximum": 8,
                                                       "minimum": 1,
                                                       "type": "integer"
                                                     },
@@ -13345,7 +13345,7 @@
                                                   "additionalProperties": false,
                                                   "properties": {
                                                     "decimal_places": {
-                                                      "maximum": 4,
+                                                      "maximum": 8,
                                                       "minimum": 1,
                                                       "type": "integer"
                                                     },
@@ -13488,7 +13488,7 @@
                             "additionalProperties": false,
                             "properties": {
                               "decimal_places": {
-                                "maximum": 4,
+                                "maximum": 8,
                                 "minimum": 1,
                                 "type": "integer"
                               },
@@ -13539,7 +13539,7 @@
                               "additionalProperties": false,
                               "properties": {
                                 "decimal_places": {
-                                  "maximum": 4,
+                                  "maximum": 8,
                                   "minimum": 1,
                                   "type": "integer"
                                 },
@@ -13599,7 +13599,7 @@
                               "additionalProperties": false,
                               "properties": {
                                 "decimal_places": {
-                                  "maximum": 4,
+                                  "maximum": 8,
                                   "minimum": 1,
                                   "type": "integer"
                                 },
@@ -13742,7 +13742,7 @@
                             "additionalProperties": false,
                             "properties": {
                               "decimal_places": {
-                                "maximum": 4,
+                                "maximum": 8,
                                 "minimum": 1,
                                 "type": "integer"
                               },
@@ -13793,7 +13793,7 @@
                               "additionalProperties": false,
                               "properties": {
                                 "decimal_places": {
-                                  "maximum": 4,
+                                  "maximum": 8,
                                   "minimum": 1,
                                   "type": "integer"
                                 },
@@ -13853,7 +13853,7 @@
                               "additionalProperties": false,
                               "properties": {
                                 "decimal_places": {
-                                  "maximum": 4,
+                                  "maximum": 8,
                                   "minimum": 1,
                                   "type": "integer"
                                 },
@@ -14015,7 +14015,7 @@
                               "additionalProperties": false,
                               "properties": {
                                 "decimal_places": {
-                                  "maximum": 4,
+                                  "maximum": 8,
                                   "minimum": 1,
                                   "type": "integer"
                                 },
@@ -14066,7 +14066,7 @@
                                 "additionalProperties": false,
                                 "properties": {
                                   "decimal_places": {
-                                    "maximum": 4,
+                                    "maximum": 8,
                                     "minimum": 1,
                                     "type": "integer"
                                   },
@@ -14126,7 +14126,7 @@
                                 "additionalProperties": false,
                                 "properties": {
                                   "decimal_places": {
-                                    "maximum": 4,
+                                    "maximum": 8,
                                     "minimum": 1,
                                     "type": "integer"
                                   },
@@ -14260,7 +14260,7 @@
                             "additionalProperties": false,
                             "properties": {
                               "decimal_places": {
-                                "maximum": 4,
+                                "maximum": 8,
                                 "minimum": 1,
                                 "type": "integer"
                               },
@@ -14311,7 +14311,7 @@
                               "additionalProperties": false,
                               "properties": {
                                 "decimal_places": {
-                                  "maximum": 4,
+                                  "maximum": 8,
                                   "minimum": 1,
                                   "type": "integer"
                                 },
@@ -14371,7 +14371,7 @@
                               "additionalProperties": false,
                               "properties": {
                                 "decimal_places": {
-                                  "maximum": 4,
+                                  "maximum": 8,
                                   "minimum": 1,
                                   "type": "integer"
                                 },
@@ -39411,7 +39411,7 @@
                     "additionalProperties": false,
                     "properties": {
                       "decimal_places": {
-                        "maximum": 4,
+                        "maximum": 8,
                         "minimum": 1,
                         "type": "integer"
                       },
@@ -39462,7 +39462,7 @@
                       "additionalProperties": false,
                       "properties": {
                         "decimal_places": {
-                          "maximum": 4,
+                          "maximum": 8,
                           "minimum": 1,
                           "type": "integer"
                         },
@@ -39522,7 +39522,7 @@
                       "additionalProperties": false,
                       "properties": {
                         "decimal_places": {
-                          "maximum": 4,
+                          "maximum": 8,
                           "minimum": 1,
                           "type": "integer"
                         },
@@ -39627,7 +39627,7 @@
                     "additionalProperties": false,
                     "properties": {
                       "decimal_places": {
-                        "maximum": 4,
+                        "maximum": 8,
                         "minimum": 1,
                         "type": "integer"
                       },
@@ -39678,7 +39678,7 @@
                       "additionalProperties": false,
                       "properties": {
                         "decimal_places": {
-                          "maximum": 4,
+                          "maximum": 8,
                           "minimum": 1,
                           "type": "integer"
                         },
@@ -39738,7 +39738,7 @@
                       "additionalProperties": false,
                       "properties": {
                         "decimal_places": {
-                          "maximum": 4,
+                          "maximum": 8,
                           "minimum": 1,
                           "type": "integer"
                         },
@@ -39978,7 +39978,7 @@
           "additionalProperties": false,
           "properties": {
             "decimal_places": {
-              "maximum": 4,
+              "maximum": 8,
               "minimum": 1,
               "type": "integer"
             },
@@ -40022,7 +40022,7 @@
           "additionalProperties": false,
           "properties": {
             "decimal_places": {
-              "maximum": 4,
+              "maximum": 8,
               "minimum": 1,
               "type": "integer"
             },
