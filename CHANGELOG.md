@@ -1,3 +1,5 @@
+## [1.12.1](https://github.com/schallym/node-akeneo-api-client/compare/v1.12.0...v1.12.1) (2026-12-13)
+
 # [1.12.0](https://github.com/schallym/node-akeneo-api-client/compare/v1.11.2...v1.12.0) (2026-12-13)
 
 
