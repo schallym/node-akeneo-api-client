@@ -17,7 +17,8 @@ describe('BusinessUnitsApi', () => {
     code: 'ziggy_wear',
     labels: { en_US: 'Ziggy Wear', fr_FR: 'Ziggy Wear' },
     groups: ['Sales', 'Marketing'],
-    roles: ['ROLE_USER', 'ROLE_CATALOG_MANAGER'],
+    accessible_groups: ['Sales'],
+    accessible_roles: ['ROLE_USER', 'ROLE_CATALOG_MANAGER'],
     created_at: '2026-11-04T09:30:00+00:00',
     updated_at: null,
   };
@@ -52,7 +53,8 @@ describe('BusinessUnitsApi', () => {
         code: 'ziggy_wear',
         labels: { en_US: 'Ziggy Wear', fr_FR: null },
         groups: ['Sales'],
-        roles: [],
+        accessible_groups: [],
+        accessible_roles: [],
       };
       mockHttpClient.post.mockResolvedValue({ data: mockBusinessUnit });
 
@@ -65,7 +67,23 @@ describe('BusinessUnitsApi', () => {
     it('should handle errors when creating or updating a business unit', async () => {
       mockHttpClient.post.mockRejectedValue(new Error('Validation failed.'));
 
-      await expect(api.createOrUpdate({ code: 'bad code' })).rejects.toThrow('Validation failed.');
+      await expect(api.createOrUpdate({ code: 'bad code', groups: [], accessible_groups: [] })).rejects.toThrow(
+        'Validation failed.',
+      );
+    });
+
+    it('should still send the deprecated roles field', async () => {
+      const data: CreateOrUpdateBusinessUnitRequest = {
+        code: 'ziggy_wear',
+        groups: [],
+        accessible_groups: [],
+        roles: ['ROLE_USER'],
+      };
+      mockHttpClient.post.mockResolvedValue({ data: mockBusinessUnit });
+
+      await api.createOrUpdate(data);
+
+      expect(mockHttpClient.post).toHaveBeenCalledWith('/api/rest/v1/business-units', data);
     });
   });
 });

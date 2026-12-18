@@ -2,7 +2,7 @@
   "$comment": "Normalized baseline of the Akeneo OpenAPI spec used to detect documentation changes. Generated — do not edit by hand. Refresh with: node .claude/skills/akeneo-api-gap-analysis/scripts/spec-diff.mjs --update-snapshot",
   "format": 1,
   "source": "https://storage.googleapis.com/akecld-prd-pim-saas-shared-openapi-spec/openapi.json",
-  "capturedAt": "2026-12-11T22:37:34.887Z",
+  "capturedAt": "2026-12-18T11:44:15.923Z",
   "spec": {
     "openapi": "3.1.0",
     "title": "Akeneo API REFERENCE",
@@ -8575,6 +8575,18 @@
               "schema": {
                 "items": {
                   "properties": {
+                    "accessible_groups": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "accessible_roles": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
                     "code": {
                       "type": "string",
                       "x-immutable": true
@@ -8601,12 +8613,6 @@
                         }
                       },
                       "type": "object"
-                    },
-                    "roles": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "type": "array"
                     },
                     "updated_at": {
                       "format": "date-time",
@@ -8646,6 +8652,18 @@
           "application/json": {
             "schema": {
               "properties": {
+                "accessible_groups": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "accessible_roles": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
                 "code": {
                   "maxLength": 100,
                   "pattern": "^[a-zA-Z0-9_-]+$",
@@ -8671,6 +8689,7 @@
                   "type": "object"
                 },
                 "roles": {
+                  "deprecated": true,
                   "items": {
                     "type": "string"
                   },
@@ -8678,7 +8697,9 @@
                 }
               },
               "required": [
-                "code"
+                "accessible_groups",
+                "code",
+                "groups"
               ],
               "type": "object"
             }
@@ -8691,6 +8712,18 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "accessible_groups": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "accessible_roles": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "code": {
                     "type": "string",
                     "x-immutable": true
@@ -8717,12 +8750,6 @@
                       }
                     },
                     "type": "object"
-                  },
-                  "roles": {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
                   },
                   "updated_at": {
                     "format": "date-time",
@@ -8747,6 +8774,18 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "accessible_groups": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "accessible_roles": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "code": {
                     "type": "string",
                     "x-immutable": true
@@ -8773,12 +8812,6 @@
                       }
                     },
                     "type": "object"
-                  },
-                  "roles": {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
                   },
                   "updated_at": {
                     "format": "date-time",
@@ -38691,6 +38724,18 @@
     },
     "business_unit": {
       "properties": {
+        "accessible_groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "accessible_roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "code": {
           "type": "string",
           "x-immutable": true
@@ -38718,12 +38763,6 @@
           },
           "type": "object"
         },
-        "roles": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
         "updated_at": {
           "format": "date-time",
           "type": [
@@ -38741,6 +38780,18 @@
     },
     "business_unit_create": {
       "properties": {
+        "accessible_groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "accessible_roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "code": {
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_-]+$",
@@ -38766,6 +38817,7 @@
           "type": "object"
         },
         "roles": {
+          "deprecated": true,
           "items": {
             "type": "string"
           },
@@ -38773,7 +38825,9 @@
         }
       },
       "required": [
-        "code"
+        "accessible_groups",
+        "code",
+        "groups"
       ],
       "type": "object"
     },

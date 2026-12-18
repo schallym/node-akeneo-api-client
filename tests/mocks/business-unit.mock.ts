@@ -5,7 +5,8 @@ const businessUnitMock: BusinessUnit = {
   code: 'ziggy_wear',
   labels: { en_US: 'Ziggy Wear', fr_FR: 'Ziggy Wear' },
   groups: ['Sales', 'Marketing'],
-  roles: ['ROLE_USER', 'ROLE_CATALOG_MANAGER'],
+  accessible_groups: ['Sales'],
+  accessible_roles: ['ROLE_USER', 'ROLE_CATALOG_MANAGER'],
   created_at: '2026-11-04T09:30:00+00:00',
   updated_at: null,
 };
@@ -15,7 +16,8 @@ const otherBusinessUnitMock: BusinessUnit = {
   code: 'ziggy_shoes',
   labels: { en_US: 'Ziggy Shoes' },
   groups: [],
-  roles: [],
+  accessible_groups: [],
+  accessible_roles: [],
   created_at: '2026-11-04T09:31:00+00:00',
   updated_at: null,
 };
@@ -24,7 +26,8 @@ const createOrUpdateRequest: CreateOrUpdateBusinessUnitRequest = {
   code: 'ziggy_wear',
   labels: { en_US: 'Ziggy Wear', fr_FR: 'Ziggy Wear' },
   groups: ['Sales', 'Marketing'],
-  roles: ['ROLE_USER', 'ROLE_CATALOG_MANAGER'],
+  accessible_groups: ['Sales'],
+  accessible_roles: ['ROLE_USER', 'ROLE_CATALOG_MANAGER'],
 };
 
 export default {
