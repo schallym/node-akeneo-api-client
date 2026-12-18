@@ -39,10 +39,11 @@ describe('BusinessUnitsApi E2E', () => {
   });
 
   it('should update an existing business unit', async () => {
-    const data = { code: 'ziggy_wear', labels: { fr_FR: null } };
+    const data = { code: 'ziggy_wear', labels: { fr_FR: null }, groups: ['Sales', 'Marketing'], accessible_groups: [] };
     const updated = {
       ...businessUnitMock.get,
       labels: { en_US: 'Ziggy Wear' },
+      accessible_groups: [],
       updated_at: '2026-11-05T10:00:00+00:00',
     };
     nock(baseUrl).post('/api/rest/v1/business-units', data).reply(200, updated);
@@ -54,6 +55,8 @@ describe('BusinessUnitsApi E2E', () => {
   it('should handle validation errors when creating a business unit', async () => {
     nock(baseUrl).post('/api/rest/v1/business-units').reply(422, { code: 422, message: 'Validation failed.' });
 
-    await expect(akeneoClient.businessUnits.createOrUpdate({ code: 'bad code' })).rejects.toThrow();
+    await expect(
+      akeneoClient.businessUnits.createOrUpdate({ code: 'bad code', groups: [], accessible_groups: [] }),
+    ).rejects.toThrow();
   });
 });
