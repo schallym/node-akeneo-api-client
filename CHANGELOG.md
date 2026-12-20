@@ -1,3 +1,10 @@
+## [1.12.2](https://github.com/schallym/node-akeneo-api-client/compare/v1.12.1...v1.12.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* sync client with Akeneo API documentation changes ([#315](https://github.com/schallym/node-akeneo-api-client/issues/315)) ([19f22b5](https://github.com/schallym/node-akeneo-api-client/commit/19f22b538bd147af32b24cf674ef3bf0aefe32bb))
+
 ## [1.12.1](https://github.com/schallym/node-akeneo-api-client/compare/v1.12.0...v1.12.1) (2026-12-13)
 
 # [1.12.0](https://github.com/schallym/node-akeneo-api-client/compare/v1.11.2...v1.12.0) (2026-12-13)
