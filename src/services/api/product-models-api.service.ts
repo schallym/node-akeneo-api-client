@@ -1,5 +1,10 @@
 import { AkeneoApiClient } from '../akeneo-api-client';
-import { ProductAssociationsResponse, ProductModelType } from '../../types';
+import {
+  ProductAssociationsResponse,
+  ProductModelSupplierAssignmentRequestItem,
+  ProductModelSupplierAssignmentResponseItem,
+  ProductModelType,
+} from '../../types';
 import { BaseApi } from './base-api.service';
 import { ProductModelProposalsApi } from './product-models';
 
@@ -96,6 +101,10 @@ export type UpdateProductModelRequest = Partial<
   remove_categories?: string[];
 };
 
+export type ProductModelsAssignToSuppliersQueryParams = {
+  notify_users?: boolean;
+};
+
 export type SeveralProductModelsUpdateOrCreationResponseLine = {
   line: number;
   code: string;
@@ -158,6 +167,19 @@ export class ProductModelsApi extends BaseApi<
   ): Promise<ProductAssociationsResponse> {
     return this.client.httpClient
       .get(`${this.endpoint}/${code}/associations`, { params })
+      .then((response) => response.data);
+  }
+
+  /**
+   * Assign product models, and their variant products, to Supplier Organizations (at most 100 assignments per
+   * request).
+   */
+  async assignToSuppliers(
+    data: ProductModelSupplierAssignmentRequestItem[],
+    params?: ProductModelsAssignToSuppliersQueryParams,
+  ): Promise<ProductModelSupplierAssignmentResponseItem[]> {
+    return this.client.httpClient
+      .post(`${this.endpoint}/assign-to-suppliers`, data, { params })
       .then((response) => response.data);
   }
 }

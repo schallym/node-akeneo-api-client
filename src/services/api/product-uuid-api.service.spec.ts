@@ -290,4 +290,27 @@ describe('ProductsUuidApi', () => {
       });
     });
   });
+
+  describe('assignToSuppliers', () => {
+    it('should POST the assignments to the assign-to-suppliers endpoint and return the response', async () => {
+      const data = [{ product_uuid: testUuid, supplier_organization: 'acme' }];
+      const mockResponse = [
+        { line: 1, product_uuid: testUuid, supplier_organization: 'acme', status_code: 201, staged_product_uuid: 'x' },
+      ];
+      mockHttpClient.post.mockResolvedValue({ data: mockResponse });
+
+      const result = await api.assignToSuppliers(data, { notify_users: true });
+
+      expect(mockHttpClient.post).toHaveBeenCalledWith('/api/rest/v1/products-uuid/assign-to-suppliers', data, {
+        params: { notify_users: true },
+      });
+      expect(result).toEqual(mockResponse);
+    });
+
+    it('should propagate errors', async () => {
+      mockHttpClient.post.mockRejectedValue(new Error('API error'));
+
+      await expect(api.assignToSuppliers([])).rejects.toThrow('API error');
+    });
+  });
 });

@@ -191,4 +191,37 @@ describe('Products UUID API E2E Tests', () => {
 
     expect(scope.isDone()).toBe(true);
   });
+
+  it('should retrieve a product with its supplier organizations', async () => {
+    nock(baseUrl)
+      .get('/api/rest/v1/products-uuid/1234-5678-9012')
+      .query({ with_supplier_organizations: true })
+      .reply(200, productsUuidMock.getWithSupplierOrganizations);
+
+    const product = await akeneoClient.productsUuid.get('1234-5678-9012', { with_supplier_organizations: true });
+
+    expect(product.supplier_organizations).toEqual(['acme', 'globex']);
+  });
+
+  it('should search products with their supplier organizations', async () => {
+    nock(baseUrl)
+      .post('/api/rest/v1/products-uuid/search', { with_supplier_organizations: true })
+      .reply(200, { ...productsUuidMock.list, _embedded: { items: [productsUuidMock.getWithSupplierOrganizations] } });
+
+    const result = await akeneoClient.productsUuid.search({ with_supplier_organizations: true });
+
+    expect(result._embedded.items[0].supplier_organizations).toEqual(['acme', 'globex']);
+  });
+
+  it('should assign products to supplier organizations', async () => {
+    const data = [{ product_uuid: '1234-5678-9012', supplier_organization: 'acme' }];
+    nock(baseUrl)
+      .post('/api/rest/v1/products-uuid/assign-to-suppliers', data)
+      .query({ notify_users: true })
+      .reply(200, productsUuidMock.assignToSuppliers);
+
+    const result = await akeneoClient.productsUuid.assignToSuppliers(data, { notify_users: true });
+
+    expect(result).toEqual(productsUuidMock.assignToSuppliers);
+  });
 });

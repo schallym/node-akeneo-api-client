@@ -1,5 +1,11 @@
 import { AkeneoApiClient } from '../';
-import { PaginatedResponse, ProductAssociationsResponse, ProductUuid } from '../../types';
+import {
+  PaginatedResponse,
+  ProductAssociationsResponse,
+  ProductUuid,
+  SupplierAssignmentRequestItem,
+  SupplierAssignmentResponseItem,
+} from '../../types';
 import { BaseApi } from './base-api.service';
 import { ProductProposalsApi } from './products-uuid';
 import {
@@ -46,6 +52,7 @@ export type ProductsUuidSearchQuery = {
   with_completenesses?: boolean;
   with_readiness?: 'scores_only' | 'detailed';
   with_workflow_execution_statuses?: boolean;
+  with_supplier_organizations?: boolean;
 };
 
 export type CreateProductUuidRequest = Partial<
@@ -59,6 +66,7 @@ export type CreateProductUuidRequest = Partial<
     | 'readiness'
     | 'workflow_execution_statuses'
     | 'proposal_review_status'
+    | 'supplier_organizations'
     | 'root_parent'
     | 'uuid'
   >
@@ -76,6 +84,7 @@ export type UpdateProductUuidRequest = Partial<
     | 'readiness'
     | 'workflow_execution_statuses'
     | 'proposal_review_status'
+    | 'supplier_organizations'
     | 'root_parent'
     | 'uuid'
   >
@@ -84,6 +93,10 @@ export type UpdateProductUuidRequest = Partial<
     add_categories?: string[];
     remove_categories?: string[];
   };
+
+export type ProductsUuidAssignToSuppliersQueryParams = {
+  notify_users?: boolean;
+};
 
 export type SeveralProductsUuidUpdateOrCreationResponseLine = {
   line: number;
@@ -154,6 +167,18 @@ export class ProductsUuidApi extends BaseApi<
   ): Promise<ProductAssociationsResponse> {
     return this.client.httpClient
       .get(`${this.endpoint}/${uuid}/associations`, { params })
+      .then((response) => response.data);
+  }
+
+  /**
+   * Assign products to Supplier Organizations (at most 100 assignments per request).
+   */
+  async assignToSuppliers(
+    data: SupplierAssignmentRequestItem[],
+    params?: ProductsUuidAssignToSuppliersQueryParams,
+  ): Promise<SupplierAssignmentResponseItem[]> {
+    return this.client.httpClient
+      .post(`${this.endpoint}/assign-to-suppliers`, data, { params })
       .then((response) => response.data);
   }
 }

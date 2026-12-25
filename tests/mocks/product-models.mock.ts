@@ -1,4 +1,10 @@
-import { PaginatedResponse, ProductAssociationsResponse, ProductModelProposal, ProductModelType } from '../../src';
+import {
+  PaginatedResponse,
+  ProductAssociationsResponse,
+  ProductModelProposal,
+  ProductModelSupplierAssignmentResponseItem,
+  ProductModelType,
+} from '../../src';
 
 const productModelsMock: ProductModelType = {
   code: 'code123',
@@ -15,6 +21,16 @@ const productModelsMock: ProductModelType = {
 
 export default {
   get: productModelsMock,
+  assignToSuppliers: [
+    {
+      line: 1,
+      product_model_code: 'code123',
+      supplier_organization: 'acme',
+      status_code: 200,
+      products: [{ product_uuid: '1234-5678-9012', status_code: 201, staged_product_uuid: 'staged-1' }],
+      product_models: [{ product_model_code: 'code123', status_code: 201, staged_product_model_uuid: 'staged-2' }],
+    },
+  ] satisfies ProductModelSupplierAssignmentResponseItem[],
   updateCreateSeveral: [
     {
       line: 1,

@@ -147,3 +147,32 @@ export type ProductModelProposedValue = {
   scope?: string | null;
   data?: unknown;
 };
+
+/**
+ * One product model to assign, with its variant products, to a Supplier Organization
+ * (`POST /api/rest/v1/product-models/assign-to-suppliers`).
+ */
+export type ProductModelSupplierAssignmentRequestItem = {
+  product_model_code: string;
+  supplier_organization: string;
+};
+
+export type ProductModelSupplierAssignmentResponseItem = {
+  line: number;
+  product_model_code?: string;
+  supplier_organization?: string;
+  status_code: 200 | 400 | 404;
+  products?: {
+    product_uuid: string;
+    status_code: 200 | 201 | 422;
+    staged_product_uuid?: string;
+    message?: string;
+  }[];
+  product_models?: {
+    product_model_code: string;
+    status_code: 200 | 201 | 422;
+    staged_product_model_uuid?: string;
+    message?: string;
+  }[];
+  message?: string;
+};

@@ -32,3 +32,5 @@ export * from './products-uuid';
 export * from './product-models';
 export * from './users-api.service';
 export * from './business-units-api.service';
+export * from './staged-products-api.service';
+export * from './staging-catalogs-api.service';

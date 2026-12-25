@@ -19,6 +19,11 @@ export type Product = {
   readiness?: ProductReadiness;
   workflow_execution_statuses?: ProductWorkflowExecutionStatus[];
   proposal_review_status?: ProductProposalReviewStatus;
+  /**
+   * Read-only codes of the Supplier Organizations the product is assigned to. Only returned when the
+   * `with_supplier_organizations` query parameter (or search body property) is set to `true`.
+   */
+  supplier_organizations?: string[];
 };
 
 export type ProductUuid = Omit<Product, 'identifier'> & {
