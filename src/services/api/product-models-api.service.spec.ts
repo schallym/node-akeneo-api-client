@@ -319,4 +319,34 @@ describe('ProductModelsApi', () => {
       });
     });
   });
+
+  describe('assignToSuppliers', () => {
+    it('should POST the assignments to the assign-to-suppliers endpoint and return the response', async () => {
+      const data = [{ product_model_code: testCode, supplier_organization: 'acme' }];
+      const mockResponse = [
+        {
+          line: 1,
+          product_model_code: testCode,
+          supplier_organization: 'acme',
+          status_code: 200,
+          products: [{ product_uuid: 'uuid1', status_code: 201, staged_product_uuid: 'staged1' }],
+          product_models: [{ product_model_code: testCode, status_code: 201, staged_product_model_uuid: 'staged2' }],
+        },
+      ];
+      mockHttpClient.post.mockResolvedValue({ data: mockResponse });
+
+      const result = await api.assignToSuppliers(data);
+
+      expect(mockHttpClient.post).toHaveBeenCalledWith('/api/rest/v1/product-models/assign-to-suppliers', data, {
+        params: undefined,
+      });
+      expect(result).toEqual(mockResponse);
+    });
+
+    it('should propagate errors', async () => {
+      mockHttpClient.post.mockRejectedValue(new Error('API error'));
+
+      await expect(api.assignToSuppliers([], { notify_users: false })).rejects.toThrow('API error');
+    });
+  });
 });

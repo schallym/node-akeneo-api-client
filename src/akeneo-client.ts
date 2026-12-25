@@ -23,6 +23,8 @@ import {
   ReadinessApi,
   ReferenceEntitiesApi,
   RuleDefinitionsApi,
+  StagedProductsApi,
+  StagingCatalogsApi,
   SuppliersApi,
   UIExtensionsApi,
   UsersApi,
@@ -65,6 +67,8 @@ export class AkeneoClient {
   readonly suppliers: SuppliersApi;
   readonly users: UsersApi;
   readonly businessUnits: BusinessUnitsApi;
+  readonly stagedProducts: StagedProductsApi;
+  readonly stagingCatalogs: StagingCatalogsApi;
 
   constructor(config: AkeneoAuthConnectionConfig | AkeneoAuthAppConfig, axiosOption?: AxiosRequestConfig) {
     this.apiClient = new AkeneoApiClient(config, axiosOption);
@@ -99,5 +103,7 @@ export class AkeneoClient {
     this.suppliers = new SuppliersApi(this.apiClient);
     this.users = new UsersApi(this.apiClient);
     this.businessUnits = new BusinessUnitsApi(this.apiClient);
+    this.stagedProducts = new StagedProductsApi(this.apiClient);
+    this.stagingCatalogs = new StagingCatalogsApi(this.apiClient);
   }
 }

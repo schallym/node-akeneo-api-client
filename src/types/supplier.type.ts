@@ -29,3 +29,20 @@ export type SdmJob = {
   status: string;
   step: SdmJobStep | null;
 };
+
+/**
+ * One product to assign to a Supplier Organization (`POST /api/rest/v1/products-uuid/assign-to-suppliers`).
+ */
+export type SupplierAssignmentRequestItem = {
+  product_uuid: string;
+  supplier_organization: string;
+};
+
+export type SupplierAssignmentResponseItem = {
+  line: number;
+  product_uuid?: string;
+  supplier_organization?: string;
+  status_code: 200 | 201 | 400 | 404 | 422;
+  staged_product_uuid?: string;
+  message?: string;
+};

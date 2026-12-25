@@ -22,6 +22,8 @@ export type ProductsSearchParams = {
   with_completenesses?: boolean;
   with_readiness?: 'scores_only' | 'detailed';
   with_workflow_execution_statuses?: boolean;
+  /** Return the codes of the Supplier Organizations the product is assigned to, in `supplier_organizations`. */
+  with_supplier_organizations?: boolean;
 };
 
 export type ProductsGetParams = {
@@ -32,6 +34,8 @@ export type ProductsGetParams = {
   with_completenesses?: boolean;
   with_readiness?: 'scores_only' | 'detailed';
   with_workflow_execution_statuses?: boolean;
+  /** Return the codes of the Supplier Organizations the product is assigned to, in `supplier_organizations`. */
+  with_supplier_organizations?: boolean;
 };
 
 export type ProductsDraftGetParams = {
@@ -58,6 +62,7 @@ export type CreateProductRequest = Partial<
     | 'readiness'
     | 'workflow_execution_statuses'
     | 'proposal_review_status'
+    | 'supplier_organizations'
     | 'identifier'
   >
 > &
@@ -74,6 +79,7 @@ export type UpdateProductRequest = Partial<
     | 'readiness'
     | 'workflow_execution_statuses'
     | 'proposal_review_status'
+    | 'supplier_organizations'
     | 'identifier'
   >
 > &
