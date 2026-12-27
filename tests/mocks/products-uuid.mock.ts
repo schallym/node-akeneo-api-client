@@ -1,4 +1,10 @@
-import { PaginatedResponse, ProductAssociationsResponse, ProductProposal, ProductUuid } from '../../src';
+import {
+  PaginatedResponse,
+  ProductAssociationsResponse,
+  ProductProposal,
+  ProductUuid,
+  SupplierAssignmentResponseItem,
+} from '../../src';
 
 const productsUuidMock: ProductUuid = {
   uuid: '1234-5678-9012',
@@ -16,6 +22,19 @@ const productsUuidMock: ProductUuid = {
 
 export default {
   get: productsUuidMock,
+  getWithSupplierOrganizations: {
+    ...productsUuidMock,
+    supplier_organizations: ['acme', 'globex'],
+  } satisfies ProductUuid,
+  assignToSuppliers: [
+    {
+      line: 1,
+      product_uuid: '1234-5678-9012',
+      supplier_organization: 'acme',
+      status_code: 201,
+      staged_product_uuid: '25566245-55c4-4e0d-a5ea-0c1d3e3a6d34',
+    },
+  ] satisfies SupplierAssignmentResponseItem[],
   updateCreateSeveral: [
     {
       line: 1,

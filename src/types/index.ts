@@ -25,3 +25,5 @@ export * from './data-architect-agent.type';
 export * from './supplier.type';
 export * from './user.type';
 export * from './business-unit.type';
+export * from './staged-product.type';
+export * from './staging-catalog.type';

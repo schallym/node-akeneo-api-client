@@ -121,4 +121,28 @@ describe('Products API E2E Tests', () => {
 
     await expect(akeneoClient.products.getDraft('nonexistent_product')).rejects.toThrow();
   });
+
+  it('should list products with their supplier organizations', async () => {
+    const item = { ...productMock.get, supplier_organizations: ['acme'] };
+    nock(baseUrl)
+      .get('/api/rest/v1/products')
+      .query({ with_supplier_organizations: true })
+      .reply(200, { _links: {}, current_page: 1, _embedded: { items: [item] } });
+
+    const result = await akeneoClient.products.list({ with_supplier_organizations: true });
+
+    expect(result._embedded.items[0].supplier_organizations).toEqual(['acme']);
+  });
+
+  it('should retrieve a product with its supplier organizations', async () => {
+    const item = { ...productMock.get, supplier_organizations: ['acme'] };
+    nock(baseUrl)
+      .get('/api/rest/v1/products/test_product_123')
+      .query({ with_supplier_organizations: true })
+      .reply(200, item);
+
+    const product = await akeneoClient.products.get('test_product_123', { with_supplier_organizations: true });
+
+    expect(product.supplier_organizations).toEqual(['acme']);
+  });
 });

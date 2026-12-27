@@ -215,4 +215,15 @@ describe('Product models API E2E Tests', () => {
 
     expect(scope.isDone()).toBe(true);
   });
+
+  it('should assign product models and their variants to supplier organizations', async () => {
+    const data = [{ product_model_code: 'code123', supplier_organization: 'acme' }];
+    nock(baseUrl)
+      .post('/api/rest/v1/product-models/assign-to-suppliers', data)
+      .reply(200, productModelsMock.assignToSuppliers);
+
+    const result = await akeneoClient.productModels.assignToSuppliers(data);
+
+    expect(result).toEqual(productModelsMock.assignToSuppliers);
+  });
 });

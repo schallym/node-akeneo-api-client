@@ -2,7 +2,7 @@
   "$comment": "Normalized baseline of the Akeneo OpenAPI spec used to detect documentation changes. Generated — do not edit by hand. Refresh with: node .claude/skills/akeneo-api-gap-analysis/scripts/spec-diff.mjs --update-snapshot",
   "format": 1,
   "source": "https://storage.googleapis.com/akecld-prd-pim-saas-shared-openapi-spec/openapi.json",
-  "capturedAt": "2026-12-18T11:44:15.923Z",
+  "capturedAt": "2026-12-25T12:48:04.195Z",
   "spec": {
     "openapi": "3.1.0",
     "title": "Akeneo API REFERENCE",
@@ -10426,6 +10426,14 @@
                                       "readOnly": true,
                                       "type": "string"
                                     },
+                                    "supplier_organizations": {
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "readOnly": true,
+                                      "type": "array",
+                                      "x-immutable": true
+                                    },
                                     "updated": {
                                       "format": "date-time",
                                       "readOnly": true,
@@ -11191,6 +11199,14 @@
                     "default": "null",
                     "readOnly": true,
                     "type": "string"
+                  },
+                  "supplier_organizations": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "readOnly": true,
+                    "type": "array",
+                    "x-immutable": true
                   },
                   "updated": {
                     "format": "date-time",
@@ -19638,6 +19654,155 @@
       ],
       "x-visibility": "public"
     },
+    "POST /api/rest/v1/product-models/assign-to-suppliers": {
+      "operationId": "post_product_models_assign_to_suppliers",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "notify_users",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "items": {
+                "properties": {
+                  "product_model_code": {
+                    "type": "string"
+                  },
+                  "supplier_organization": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "product_model_code",
+                  "supplier_organization"
+                ],
+                "type": "object"
+              },
+              "maxItems": 100,
+              "type": "array"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "properties": {
+                    "line": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "product_model_code": {
+                      "type": "string"
+                    },
+                    "product_models": {
+                      "items": {
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          },
+                          "product_model_code": {
+                            "type": "string"
+                          },
+                          "staged_product_model_uuid": {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "status_code": {
+                            "enum": [
+                              200,
+                              201,
+                              422
+                            ],
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "product_model_code",
+                          "status_code"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "products": {
+                      "items": {
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          },
+                          "product_uuid": {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "staged_product_uuid": {
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "status_code": {
+                            "enum": [
+                              200,
+                              201,
+                              422
+                            ],
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "product_uuid",
+                          "status_code"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "status_code": {
+                      "enum": [
+                        200,
+                        400,
+                        404
+                      ],
+                      "type": "integer"
+                    },
+                    "supplier_organization": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "line",
+                    "status_code"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Product model"
+      ],
+      "x-visibility": "public"
+    },
     "GET /api/rest/v1/product-models/{code}": {
       "operationId": "get_product_model_by_code",
       "parameters": [
@@ -22188,6 +22353,16 @@
         },
         {
           "in": "query",
+          "name": "with_supplier_organizations",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          },
+          "x-visibility": "public"
+        },
+        {
+          "in": "query",
           "name": "with_workflow_execution_statuses",
           "required": false,
           "schema": {
@@ -22537,6 +22712,14 @@
                                       "type": "object",
                                       "x-immutable": true,
                                       "x-visibility": "public"
+                                    },
+                                    "supplier_organizations": {
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "readOnly": true,
+                                      "type": "array",
+                                      "x-immutable": true
                                     },
                                     "updated": {
                                       "format": "date-time",
@@ -23998,6 +24181,16 @@
         },
         {
           "in": "query",
+          "name": "with_supplier_organizations",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          },
+          "x-visibility": "public"
+        },
+        {
+          "in": "query",
           "name": "with_workflow_execution_statuses",
           "required": false,
           "schema": {
@@ -24349,6 +24542,14 @@
                                       "default": "null",
                                       "readOnly": true,
                                       "type": "string"
+                                    },
+                                    "supplier_organizations": {
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "readOnly": true,
+                                      "type": "array",
+                                      "x-immutable": true
                                     },
                                     "updated": {
                                       "format": "date-time",
@@ -25620,6 +25821,102 @@
       ],
       "x-visibility": "public"
     },
+    "POST /api/rest/v1/products-uuid/assign-to-suppliers": {
+      "operationId": "post_products_uuid_assign_to_suppliers",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "notify_users",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "items": {
+                "properties": {
+                  "product_uuid": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "supplier_organization": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "product_uuid",
+                  "supplier_organization"
+                ],
+                "type": "object"
+              },
+              "maxItems": 100,
+              "type": "array"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "properties": {
+                    "line": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "product_uuid": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "staged_product_uuid": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "status_code": {
+                      "enum": [
+                        200,
+                        201,
+                        400,
+                        404,
+                        422
+                      ],
+                      "type": "integer"
+                    },
+                    "supplier_organization": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "line",
+                    "status_code"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Product [uuid]"
+      ],
+      "x-visibility": "public"
+    },
     "POST /api/rest/v1/products-uuid/search": {
       "operationId": "post_products_uuid_search",
       "parameters": [
@@ -25714,6 +26011,9 @@
                     "scores_only"
                   ],
                   "type": "string"
+                },
+                "with_supplier_organizations": {
+                  "type": "boolean"
                 },
                 "with_workflow_execution_statuses": {
                   "type": "boolean"
@@ -26068,6 +26368,14 @@
                                       "default": "null",
                                       "readOnly": true,
                                       "type": "string"
+                                    },
+                                    "supplier_organizations": {
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "readOnly": true,
+                                      "type": "array",
+                                      "x-immutable": true
                                     },
                                     "updated": {
                                       "format": "date-time",
@@ -26606,6 +26914,16 @@
         },
         {
           "in": "query",
+          "name": "with_supplier_organizations",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          },
+          "x-visibility": "public"
+        },
+        {
+          "in": "query",
           "name": "with_workflow_execution_statuses",
           "required": false,
           "schema": {
@@ -26888,6 +27206,14 @@
                     "default": "null",
                     "readOnly": true,
                     "type": "string"
+                  },
+                  "supplier_organizations": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "readOnly": true,
+                    "type": "array",
+                    "x-immutable": true
                   },
                   "updated": {
                     "format": "date-time",
@@ -28216,6 +28542,14 @@
                     "readOnly": true,
                     "type": "string"
                   },
+                  "supplier_organizations": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "readOnly": true,
+                    "type": "array",
+                    "x-immutable": true
+                  },
                   "updated": {
                     "format": "date-time",
                     "readOnly": true,
@@ -28758,6 +29092,16 @@
         },
         {
           "in": "query",
+          "name": "with_supplier_organizations",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          },
+          "x-visibility": "public"
+        },
+        {
+          "in": "query",
           "name": "with_workflow_execution_statuses",
           "required": false,
           "schema": {
@@ -29038,6 +29382,14 @@
                     "type": "object",
                     "x-immutable": true,
                     "x-visibility": "public"
+                  },
+                  "supplier_organizations": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "readOnly": true,
+                    "type": "array",
+                    "x-immutable": true
                   },
                   "updated": {
                     "format": "date-time",
@@ -30144,6 +30496,14 @@
                     "type": "object",
                     "x-immutable": true,
                     "x-visibility": "public"
+                  },
+                  "supplier_organizations": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "readOnly": true,
+                    "type": "array",
+                    "x-immutable": true
                   },
                   "updated": {
                     "format": "date-time",
@@ -33856,6 +34216,851 @@
       ],
       "tags": [
         "Supplier"
+      ],
+      "x-visibility": "public"
+    },
+    "GET /api/rest/v1/staged-products": {
+      "operationId": "get_staged_products",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "attributes",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "locales",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "schema": {
+            "default": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "pagination_type",
+          "required": false,
+          "schema": {
+            "default": "page",
+            "enum": [
+              "page",
+              "search_after"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "search",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "search_after",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "with_count",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        {
+          "in": "query",
+          "name": "with_supplier_collaboration",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          },
+          "x-visibility": "public"
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "properties": {
+                      "_links": {
+                        "properties": {
+                          "first": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "next": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "previous": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "self": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "_embedded": {
+                        "properties": {
+                          "items": {
+                            "items": {
+                              "properties": {
+                                "catalog": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "code": {
+                                  "type": "string"
+                                },
+                                "conflicts": {
+                                  "items": {
+                                    "properties": {
+                                      "attribute_code": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      },
+                                      "catalog_product_value": {},
+                                      "channel": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      },
+                                      "detected_at": {
+                                        "format": "date-time",
+                                        "type": "string"
+                                      },
+                                      "locale": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      },
+                                      "staged_value": {},
+                                      "type": {
+                                        "enum": [
+                                          "associations",
+                                          "attribute_value",
+                                          "categories",
+                                          "enabled",
+                                          "family",
+                                          "family_variant",
+                                          "groups",
+                                          "parent",
+                                          "quantified_associations"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "attribute_code",
+                                      "catalog_product_value",
+                                      "channel",
+                                      "detected_at",
+                                      "locale",
+                                      "staged_value",
+                                      "type"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                },
+                                "deduplication_decision": {
+                                  "properties": {
+                                    "catalog_product_model_code": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "catalog_product_uuid": {
+                                      "format": "uuid",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "decided_at": {
+                                      "format": "date-time",
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "decided_by": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "decision": {
+                                      "enum": [
+                                        "created_as_new",
+                                        "creation_failed",
+                                        "set_as_duplicate"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "resolution": {
+                                      "enum": [
+                                        "full_merge",
+                                        "keep_the_existing",
+                                        null,
+                                        "partial_merge"
+                                      ],
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "type": [
+                                    "null",
+                                    "object"
+                                  ]
+                                },
+                                "family_code": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "family_variant_code": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "image": {
+                                  "properties": {
+                                    "filePath": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "originalFilename": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "linked_catalog_resource": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "merge_status": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "metadata": {
+                                  "properties": {
+                                    "unavailable_values": {
+                                      "additionalProperties": {
+                                        "items": {
+                                          "properties": {
+                                            "data": {
+                                              "oneOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "items": {
+                                                    "type": "string"
+                                                  },
+                                                  "type": "array"
+                                                }
+                                              ]
+                                            },
+                                            "locale": {
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ]
+                                            },
+                                            "scope": {
+                                              "type": [
+                                                "null",
+                                                "string"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "data",
+                                            "locale",
+                                            "scope"
+                                          ],
+                                          "type": "object"
+                                        },
+                                        "type": "array"
+                                      },
+                                      "type": "object"
+                                    }
+                                  },
+                                  "readOnly": true,
+                                  "type": "object"
+                                },
+                                "normalized_data": {
+                                  "type": "object"
+                                },
+                                "submitted_data": {
+                                  "type": [
+                                    "null",
+                                    "object"
+                                  ]
+                                },
+                                "supplier_collaboration": {
+                                  "properties": {
+                                    "status": {
+                                      "enum": [
+                                        "completed",
+                                        "in_progress",
+                                        "in_review",
+                                        null,
+                                        "to_do"
+                                      ],
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "supplier_organization": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "type": [
+                                    "null",
+                                    "object"
+                                  ]
+                                },
+                                "type": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "format": "uuid",
+                                  "type": "string"
+                                },
+                                "validation_errors": {
+                                  "items": {
+                                    "properties": {
+                                      "attribute": {
+                                        "type": "string"
+                                      },
+                                      "currency": {
+                                        "type": "string"
+                                      },
+                                      "locale": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      },
+                                      "message": {
+                                        "type": "string"
+                                      },
+                                      "property": {
+                                        "type": "string"
+                                      },
+                                      "scope": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "message",
+                                      "property"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "type": [
+                                    "array",
+                                    "null"
+                                  ]
+                                },
+                                "validation_status": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "current_page": {
+                        "type": "integer"
+                      },
+                      "items_count": {
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Staged product"
+      ],
+      "x-visibility": "public"
+    },
+    "PATCH /api/rest/v1/staged-products": {
+      "operationId": "patch_staged_products",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "items": {
+                "properties": {
+                  "catalog": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "product_data": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "source": {
+                    "additionalProperties": true,
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ],
+                    "type": "object"
+                  },
+                  "uuid": {
+                    "format": "uuid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "product_data"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "properties": {
+                    "errors": {
+                      "items": {
+                        "properties": {
+                          "attribute": {
+                            "type": "string"
+                          },
+                          "currency": {
+                            "type": "string"
+                          },
+                          "locale": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "property": {
+                            "type": "string"
+                          },
+                          "scope": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "message",
+                          "property"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "linked_catalog_resource_identifier": {
+                      "type": "string"
+                    },
+                    "linked_catalog_resource_uuid": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "status_code": {
+                      "type": "integer"
+                    },
+                    "uuid": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "validation_errors": {
+                      "items": {
+                        "properties": {
+                          "attribute": {
+                            "type": "string"
+                          },
+                          "currency": {
+                            "type": "string"
+                          },
+                          "locale": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "property": {
+                            "type": "string"
+                          },
+                          "scope": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "message",
+                          "property"
+                        ],
+                        "type": "object"
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "validation_status": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "line",
+                    "status_code"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Staged product"
+      ],
+      "x-visibility": "public"
+    },
+    "DELETE /api/rest/v1/staged-products/{uuid}": {
+      "operationId": "delete_staged_product_by_uuid",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "uuid",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "204": {}
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Staged product"
+      ],
+      "x-visibility": "public"
+    },
+    "GET /api/rest/v1/staging-catalogs": {
+      "operationId": "get_staging_catalogs",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 100,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "schema": {
+            "default": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "with_count",
+          "required": false,
+          "schema": {
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "properties": {
+                      "_links": {
+                        "properties": {
+                          "first": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "next": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "previous": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "self": {
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "_embedded": {
+                        "properties": {
+                          "items": {
+                            "items": {
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "configuration": {
+                                  "properties": {
+                                    "block_merge_on_conflict": {
+                                      "default": false,
+                                      "type": "boolean"
+                                    },
+                                    "delete_after_merge": {
+                                      "default": false,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "created": {
+                                  "format": "date-time",
+                                  "type": "string"
+                                },
+                                "created_by": {
+                                  "type": "string"
+                                },
+                                "labels": {
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "type": "object"
+                                },
+                                "type": {
+                                  "enum": [
+                                    "external",
+                                    "internal"
+                                  ],
+                                  "type": "string"
+                                },
+                                "updated": {
+                                  "format": "date-time",
+                                  "type": "string"
+                                },
+                                "updated_by": {
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "current_page": {
+                        "type": "integer"
+                      },
+                      "items_count": {
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerToken": []
+        }
+      ],
+      "tags": [
+        "Staging catalog"
       ],
       "x-visibility": "public"
     },
@@ -41453,6 +42658,14 @@
           "x-immutable": true,
           "x-visibility": "public"
         },
+        "supplier_organizations": {
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array",
+          "x-immutable": true
+        },
         "updated": {
           "format": "date-time",
           "readOnly": true,
@@ -43719,6 +44932,111 @@
       ],
       "type": "object"
     },
+    "product_model_supplier_assignment_request_item": {
+      "properties": {
+        "product_model_code": {
+          "type": "string"
+        },
+        "supplier_organization": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_model_code",
+        "supplier_organization"
+      ],
+      "type": "object"
+    },
+    "product_model_supplier_assignment_response_item": {
+      "properties": {
+        "line": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "product_model_code": {
+          "type": "string"
+        },
+        "product_models": {
+          "items": {
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "product_model_code": {
+                "type": "string"
+              },
+              "staged_product_model_uuid": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "status_code": {
+                "enum": [
+                  200,
+                  201,
+                  422
+                ],
+                "type": "integer"
+              }
+            },
+            "required": [
+              "product_model_code",
+              "status_code"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "products": {
+          "items": {
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "product_uuid": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "staged_product_uuid": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "status_code": {
+                "enum": [
+                  200,
+                  201,
+                  422
+                ],
+                "type": "integer"
+              }
+            },
+            "required": [
+              "product_uuid",
+              "status_code"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "status_code": {
+          "enum": [
+            200,
+            400,
+            404
+          ],
+          "type": "integer"
+        },
+        "supplier_organization": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "line",
+        "status_code"
+      ],
+      "type": "object"
+    },
     "product_model_upsert": {
       "properties": {
         "add_categories": {
@@ -44655,6 +45973,14 @@
           "default": "null",
           "readOnly": true,
           "type": "string"
+        },
+        "supplier_organizations": {
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array",
+          "x-immutable": true
         },
         "updated": {
           "format": "date-time",
@@ -47742,6 +49068,342 @@
       },
       "type": "object"
     },
+    "staged_product_conflict": {
+      "properties": {
+        "attribute_code": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "catalog_product_value": {},
+        "channel": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "detected_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "locale": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "staged_value": {},
+        "type": {
+          "enum": [
+            "associations",
+            "attribute_value",
+            "categories",
+            "enabled",
+            "family",
+            "family_variant",
+            "groups",
+            "parent",
+            "quantified_associations"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "attribute_code",
+        "catalog_product_value",
+        "channel",
+        "detected_at",
+        "locale",
+        "staged_value",
+        "type"
+      ],
+      "type": "object"
+    },
+    "staged_product_source": {
+      "additionalProperties": true,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "staged_product_unavailable_values": {
+      "additionalProperties": {
+        "items": {
+          "properties": {
+            "data": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "locale": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "scope": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "data",
+            "locale",
+            "scope"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "staged_product_upsert_request_item": {
+      "properties": {
+        "catalog": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "product_data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "source": {
+          "additionalProperties": true,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "type": "object"
+        },
+        "uuid": {
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_data"
+      ],
+      "type": "object"
+    },
+    "staged_product_upsert_response_item": {
+      "properties": {
+        "errors": {
+          "items": {
+            "properties": {
+              "attribute": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "locale": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "scope": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "message",
+              "property"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "linked_catalog_resource_identifier": {
+          "type": "string"
+        },
+        "linked_catalog_resource_uuid": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "status_code": {
+          "type": "integer"
+        },
+        "uuid": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "validation_errors": {
+          "items": {
+            "properties": {
+              "attribute": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "locale": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "scope": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "message",
+              "property"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "validation_status": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "line",
+        "status_code"
+      ],
+      "type": "object"
+    },
+    "staged_product_validation_error": {
+      "properties": {
+        "attribute": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "locale": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "property": {
+          "type": "string"
+        },
+        "scope": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "message",
+        "property"
+      ],
+      "type": "object"
+    },
+    "staging_catalog": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "configuration": {
+          "properties": {
+            "block_merge_on_conflict": {
+              "default": false,
+              "type": "boolean"
+            },
+            "delete_after_merge": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "created": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "external",
+            "internal"
+          ],
+          "type": "string"
+        },
+        "updated": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "updated_by": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "suggested_attribute": {
       "properties": {
         "code": {
@@ -47826,6 +49488,58 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "supplier_assignment_request_item": {
+      "properties": {
+        "product_uuid": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "supplier_organization": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_uuid",
+        "supplier_organization"
+      ],
+      "type": "object"
+    },
+    "supplier_assignment_response_item": {
+      "properties": {
+        "line": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "product_uuid": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "staged_product_uuid": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "status_code": {
+          "enum": [
+            200,
+            201,
+            400,
+            404,
+            422
+          ],
+          "type": "integer"
+        },
+        "supplier_organization": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "line",
+        "status_code"
+      ],
       "type": "object"
     },
     "table_column_option": {
@@ -48823,6 +50537,26 @@
         "default": false,
         "type": "boolean"
       }
+    },
+    "with_supplier_collaboration": {
+      "in": "query",
+      "name": "with_supplier_collaboration",
+      "required": false,
+      "schema": {
+        "default": false,
+        "type": "boolean"
+      },
+      "x-visibility": "public"
+    },
+    "with_supplier_organizations": {
+      "in": "query",
+      "name": "with_supplier_organizations",
+      "required": false,
+      "schema": {
+        "default": false,
+        "type": "boolean"
+      },
+      "x-visibility": "public"
     },
     "with_table_select_options": {
       "in": "query",
